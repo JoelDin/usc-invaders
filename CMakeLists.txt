@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.14)
 project(USC_Invaders LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 11)
@@ -12,8 +12,34 @@ endif()
 set(OpenGL_GL_PREFERENCE "GLVND")
 find_package(OpenGL REQUIRED)
 
-find_package(glfw3 3.3 REQUIRED)
-find_package(glm REQUIRED)
+# ----------------------------------------------------------------------------
+# GLFW and GLM: use the system packages when available, otherwise download them
+# ----------------------------------------------------------------------------
+include(FetchContent)
+
+find_package(glfw3 3.3 QUIET)
+if(NOT glfw3_FOUND)
+    message(STATUS "GLFW not found on the system, downloading it with FetchContent")
+    set(GLFW_BUILD_DOCS     OFF CACHE BOOL "" FORCE)
+    set(GLFW_BUILD_TESTS    OFF CACHE BOOL "" FORCE)
+    set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+    set(GLFW_INSTALL        OFF CACHE BOOL "" FORCE)
+    FetchContent_Declare(glfw
+        GIT_REPOSITORY https://github.com/glfw/glfw.git
+        GIT_TAG        3.4
+        GIT_SHALLOW    TRUE)
+    FetchContent_MakeAvailable(glfw)
+endif()
+
+find_package(glm QUIET)
+if(NOT glm_FOUND)
+    message(STATUS "GLM not found on the system, downloading it with FetchContent")
+    FetchContent_Declare(glm
+        GIT_REPOSITORY https://github.com/g-truc/glm.git
+        GIT_TAG        1.0.1
+        GIT_SHALLOW    TRUE)
+    FetchContent_MakeAvailable(glm)
+endif()
 
 # ----------------------------------------------------------------------------
 # GLAD (OpenGL 3.3 core loader), bundled in external/glad
