@@ -1212,7 +1212,7 @@ void elegirDificultad(){
     } while (opcion < 1 || opcion > 3);
 
     dificultad = opcion;
-    std::cout << "\t\t\t                              Dificultad seleccionada: "  << (dificultad == 0 ? "Facil" : (dificultad == 1 ? "Medio" : "Dificil"))  << std::endl;
+    std::cout << "\t\t\t                              Dificultad seleccionada: "  << (dificultad == 1 ? "Facil" : (dificultad == 2 ? "Medio" : "Dificil"))  << std::endl;
     std::cout << "\n";
     std::cout << "\n";
 
